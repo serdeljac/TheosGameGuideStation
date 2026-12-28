@@ -18,7 +18,7 @@ export default function SiteHeader() {
                 </Link>
 
                 <nav className="flex items-center gap-2">
-                    <Link href="/" className="flex h-8 items-center rounded bg-linear-to-r from-neon-purple to-neon-blue px-3 text-xs font-semibold text-white hover:brightness-125 sm:h-7 sm:text-sm">
+                    <Link href="/" className="flex h-8 items-center rounded bg-linear-to-r from-accent to-accent-2 px-3 text-xs font-semibold text-on-accent hover:brightness-125 sm:h-7 sm:text-sm">
                         All Games
                     </Link>
 
@@ -37,8 +37,8 @@ export default function SiteHeader() {
                 </nav>
             </div>
 
-            {/* Neon line along the bottom edge of the header */}
-            <div className="absolute inset-x-0 bottom-0 h-0.5 bg-linear-to-r from-neon-purple to-neon-blue" />
+            {/* Coloured line along the bottom edge of the header */}
+            <div className="absolute inset-x-0 bottom-0 h-0.5 bg-linear-to-r from-accent to-accent-2" />
         </header>
     )
 }

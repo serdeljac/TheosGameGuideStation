@@ -1,5 +1,5 @@
 export default function parasiteEveIIHome() {
     return (
-        <h1>Parasite Eve II</h1>
+        <h2 className="text-3xl font-bold">Info</h2>
     )
 }

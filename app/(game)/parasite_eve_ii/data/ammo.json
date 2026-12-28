@@ -1,0 +1,14 @@
+[
+  {"id":"am01","name":"9mm P.B.","description":"9mm caliber full metal jacket round. For handguns and submachine guns","caliber":"9mm","power":10,"capacity":"100/500","bpCost":30,"qtyPerBuy":50,"maxQty":500},
+  {"id":"am02","name":"9mm Hydra","description":"9mm hollow-point round. Soft tip increases tissue damage","caliber":"9mm","power":15,"capacity":"50/500","bpCost":50,"qtyPerBuy":50,"maxQty":500,"rankNeeded":"J"},
+  {"id":"am03","name":"9mm Spartan","description":"9mm fragmentation round. Fragments rupture vital organs","caliber":"9mm","power":20,"capacity":"50/500","bpCost":80,"qtyPerBuy":50,"maxQty":500,"rankNeeded":"F"},
+  {"id":"am04","name":"5.56mm Rifle","description":"5.56mm full metal jacket rounds. For rifles and light machine guns","caliber":"5.56mm","power":22,"capacity":"0/800","bpCost":100,"qtyPerBuy":80,"maxQty":800},
+  {"id":"am05","name":"Buckshot","description":"12-gauge shotgun scatter shot. Spreads 9 lead shots in a burst","caliber":"12ga.","power":40,"capacity":"0/200","attribute":"Explosion","bpCost":60,"qtyPerBuy":10,"maxQty":200},
+  {"id":"am06","name":"Firefly","description":"12-gauge shotgun incendiary shot. Ignites flammable target","caliber":"12ga.","power":70,"capacity":"10/200","attribute":"Incendiary","bpCost":90,"qtyPerBuy":10,"maxQty":200,"rankNeeded":"E"},
+  {"id":"am07","name":"R. Slug","description":"12-gauge shotgun solid shot. Powerful shot with good accuracy","caliber":"12ga.","power":90,"capacity":"10/200","attribute":"Piercing","bpCost":120,"qtyPerBuy":10,"maxQty":200,"rankNeeded":"E"},
+  {"id":"am08","name":"Grenade","hiddenName":"Grenade Round","description":"40mm fragmentation grenade. Shoots fragments over a wide area","caliber":"40mm","power":270,"capacity":"4/100","attribute":"Burst","bpCost":280,"qtyPerBuy":4,"maxQty":100},
+  {"id":"am09","name":"Airburst","hiddenName":"Grenade Round","description":"40mm aerial burst grenade. Arcs and explodes in the air","caliber":"40mm","power":220,"capacity":"0/100","attribute":"Explosion","bpCost":450,"qtyPerBuy":4,"maxQty":100,"rankNeeded":"B"},
+  {"id":"am10","name":"Riot","description":"40mm special acoustic sound. Emits a glaring flash and loud noise","caliber":"40mm","power":60,"capacity":"0/100","attribute":"Flash","bpCost":80,"qtyPerBuy":4,"maxQty":100},
+  {"id":"am11","name":".44 Magnum","description":"44 caliber magnum round. Impressive destructive power","caliber":".44Mag.","power":40,"capacity":"0/500","bpCost":100,"qtyPerBuy":50,"maxQty":500,"rankNeeded":"D"},
+  {"id":"am12","name":".44 Maeda","description":"Anti-NMC 44 magnum round. Contains toxic mitochondria","caliber":".44Mag.","power":70,"capacity":"0/500","attribute":"Poison","maxQty":500}
+]

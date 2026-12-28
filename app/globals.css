@@ -5,6 +5,13 @@
   --foreground: #ffffff; /* text */
   --neon-purple: #a02cff;
   --neon-blue: #1f6bff;
+
+  /* The colours of the header, the footer and the guides. A guide can have its own: see GuideColors.tsx in its components folder */
+  --accent: var(--neon-purple); /* buttons, borders, bullets */
+  --accent-2: var(--neon-blue); /* the other end of the gradients */
+  --on-accent: #ffffff; /* text on top of the accent */
+  --soft: #c6d2ff; /* quiet text, like labels */
+
   --font-size: 14px;
 }
 
@@ -13,6 +20,10 @@
   --color-foreground: var(--foreground);
   --color-neon-purple: var(--neon-purple);
   --color-neon-blue: var(--neon-blue);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-on-accent: var(--on-accent);
+  --color-soft: var(--soft);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
