@@ -1,12 +1,14 @@
-import { WALKTHROUGH, fillNames, type Trigger } from '../data'
+import { WALKTHROUGH, type Trigger } from '../data'
+import NoteText from './NoteText'
 
 const HEADING = 'mt-6 mb-3 text-center text-xl'
 
-// The notes for one trigger: first the steps in order, then the tips, then the achievements you can get
+// The notes for one trigger: first the steps in order, then the tips, then the special text in red, then the achievements you can get
 export default function WalkthroughNotes({ trigger }: { trigger: Trigger }) {
     const notes = WALKTHROUGH.filter((row) => row.trigger === trigger.id)
     const tips = notes.filter((row) => row.type === 'general')
     const steps = notes.filter((row) => row.type === 'order')
+    const specials = notes.filter((row) => row.type === 'special')
     const achievements = notes.filter((row) => row.type === 'achievement')
 
     if (notes.length === 0) {
@@ -17,10 +19,10 @@ export default function WalkthroughNotes({ trigger }: { trigger: Trigger }) {
         <>
             {steps.length > 0 && (
                 <>
-                    <h2 className={HEADING}>Steps</h2>
+                    <h3 className={HEADING}>Guide</h3>
                     <ol className="list-decimal space-y-2 pl-6 text-base marker:font-bold marker:text-accent">
                         {steps.map((row) => (
-                            <li key={row.note}>{fillNames(row.note)}</li>
+                            <li key={row.note}><NoteText text={row.note} /></li>
                         ))}
                     </ol>
                 </>
@@ -28,18 +30,24 @@ export default function WalkthroughNotes({ trigger }: { trigger: Trigger }) {
 
             {tips.length > 0 && (
                 <>
-                    <h2 className={HEADING}>Walkthrough Notes</h2>
+                    <h3 className={HEADING}>Notes</h3>
                     <ul className="list-disc space-y-2 pl-5 text-base marker:text-accent">
                         {tips.map((row) => (
-                            <li key={row.note}>{fillNames(row.note)}</li>
+                            <li key={row.note}><NoteText text={row.note} /></li>
                         ))}
                     </ul>
                 </>
             )}
 
+            {specials.map((row) => (
+                <p key={row.note} className="mt-6 text-center text-xl font-bold text-[#ff1f1f]">
+                    <NoteText text={row.note} />
+                </p>
+            ))}
+
             {achievements.length > 0 && (
                 <>
-                    <h2 className={HEADING}>Achievements</h2>
+                    <h3 className={HEADING}>Achievements</h3>
                     <ul className="space-y-2">
                         {achievements.map((row) => (
                             <li key={row.achievement} className="flex gap-3 rounded-lg bg-accent/15 p-3 ring-1 ring-accent/60">
@@ -49,7 +57,7 @@ export default function WalkthroughNotes({ trigger }: { trigger: Trigger }) {
                                 </svg>
                                 <div>
                                     <p className="font-bold">{row.achievement}</p>
-                                    <p className="text-sm text-soft">{fillNames(row.note)}</p>
+                                    <p className="text-sm text-soft"><NoteText text={row.note} /></p>
                                 </div>
                             </li>
                         ))}

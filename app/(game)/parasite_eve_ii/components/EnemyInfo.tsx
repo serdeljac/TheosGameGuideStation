@@ -1,6 +1,5 @@
-import type { CSSProperties } from 'react'
 import { enemyName, fillNames, findEnemy, type Area, type Battle } from '../data'
-import MapBox from './MapBox'
+import InfoBox from './InfoBox'
 
 type Props = {
     room: Area
@@ -8,19 +7,8 @@ type Props = {
     onClose: () => void
 }
 
-// The box with the enemies in a room, next to that room on the map
-export default function EnemyPopup({ room, battle, onClose }: Props) {
-    const { left, top, right, bottom } = room.box
-    // The box opens on the side with the most space: right of a room on the left half of the map, and the other way around
-    const isLeft = (left + right) / 2 < 4096 / 2
-
-    // The place of the room as a percentage of the map, so the box is right at every screen size
-    const position = {
-        '--side': `${(isLeft ? right / 4096 : 1 - left / 4096) * 100}%`,
-        '--middle': `${((top + bottom) / 2 / 3554) * 100}%`,
-        '--below': `${(bottom / 3554) * 100}%`,
-    } as CSSProperties
-
+// The enemies in the room you picked
+export default function EnemyInfo({ room, battle, onClose }: Props) {
     // Adds up one number for the whole battle: the number of each enemy times how many there are
     const addUp = (stat: 'bp' | 'exp' | 'mp') => battle.enemies.reduce((sum, spawn) => sum + (findEnemy(spawn)?.[stat] ?? 0) * spawn.qty, 0)
 
@@ -31,15 +19,11 @@ export default function EnemyPopup({ room, battle, onClose }: Props) {
     ]
 
     return (
-        <MapBox
+        <InfoBox
             // Temporary: the spawn_id from the spreadsheet. To remove it, change this back to title={room.name}
             title={`${room.name} (${battle.id})`}
             isCentered
-            style={position}
-            // Phones: under the room. Larger screens: beside it, and never taller than the map
-            className={`top-(--below) bg-neutral-900 ring-red-700 sm:top-(--middle) sm:max-h-full sm:-translate-y-(--middle) sm:overflow-y-auto [scrollbar-color:var(--color-red-700)_transparent] [scrollbar-width:thin] ${
-                isLeft ? 'left-[clamp(0.5rem,var(--side)+0.5rem,100%-18.5rem)]' : 'right-[clamp(0.5rem,var(--side)+0.5rem,100%-18.5rem)]'
-            }`}
+            className="bg-neutral-900 ring-red-700"
             onClose={onClose}
         >
             {/* How to make the battle start, when there is something to know about it */}
@@ -51,9 +35,15 @@ export default function EnemyPopup({ room, battle, onClose }: Props) {
                     if (!enemy) return null
 
                     return (
-                        <li key={spawn.name} className="flex items-center justify-between gap-3">
+                        <li key={spawn.name} className="flex items-center justify-between gap-1.5">
                             <div>
                                 {enemyName(spawn)}
+                                {/* What you get for one of them. The totals below count all of them */}
+                                <p className="flex flex-wrap gap-x-2 text-xs font-normal">
+                                    <span>EXP {enemy.exp.toLocaleString('en-US')}</span>
+                                    <span>BP {enemy.bp.toLocaleString('en-US')}</span>
+                                    <span>MP {enemy.mp.toLocaleString('en-US')}</span>
+                                </p>
                                 {enemy.vulnerable && <p className="text-xs font-normal text-soft">Vulnerable: {enemy.vulnerable}</p>}
                             </div>
                             <p className="min-w-16 shrink-0 rounded-md border-2 border-green-700 bg-black px-2 py-0.5 text-center">HP {enemy.hp.toLocaleString('en-US')}</p>
@@ -62,8 +52,8 @@ export default function EnemyPopup({ room, battle, onClose }: Props) {
                 })}
             </ul>
 
-            {/* -mx-4: the red line runs from side to side, past the padding of the box */}
-            <dl className="-mx-4 mt-4 grid grid-cols-3 border-t border-red-700 px-2 pt-3 text-center font-semibold">
+            {/* -mx-5: the red line runs from side to side, past the padding of the box */}
+            <dl className="-mx-5 mt-4 grid grid-cols-3 border-t border-red-700 px-2 pt-3 text-center font-semibold">
                 {totals.map(({ label, value }) => (
                     <div key={label}>
                         <dt>{label}</dt>
@@ -71,6 +61,6 @@ export default function EnemyPopup({ room, battle, onClose }: Props) {
                     </div>
                 ))}
             </dl>
-        </MapBox>
+        </InfoBox>
     )
 }

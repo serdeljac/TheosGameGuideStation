@@ -17,9 +17,7 @@ import spawns from './spawns.json'
 export type Mode = { id: string; name: string }
 export type Zone = { id: string; name: string; order: number }
 export type Trigger = { id: string; end: string; disc: number }
-export type Area = { id: string; zone: string; name: string; openIn: string[]; shape?: string; box: Box }
-// The sides of a room on the map, on the 4096 x 3554 grid
-type Box = { left: number; top: number; right: number; bottom: number }
+export type Area = { id: string; zone: string; name: string; openIn: string[]; shape?: string }
 export type MapNode = {
     id: string
     area: string
@@ -34,6 +32,8 @@ export type MapNode = {
 // One type for all item sheets. Each sheet only fills in its own columns, so nearly everything can be missing
 export type Item = {
     id: string
+    // The name of the picture in assets/icons
+    iconId?: string
     name: string
     hiddenName?: string
     type?: string
@@ -98,8 +98,8 @@ export const TRIGGERS: Trigger[] = triggers
 export const AREAS: Area[] = areas
 export const NODES: MapNode[] = nodes
 export const WALKTHROUGH: WalkthroughNote[] = walkthrough
-const ENEMIES: Enemy[] = enemies
-const BATTLES: Battle[] = spawns
+export const ENEMIES: Enemy[] = enemies
+export const BATTLES: Battle[] = spawns
 
 // One list per sheet in the spreadsheet. The names on the left are the names of the sheets
 const SHEETS: Record<string, Item[]> = { items, keyitems, ammo, weapons, armor, interests, enemies }
@@ -118,14 +118,17 @@ export function displayName(node: MapNode) {
     return `${PLURALS[node.item] ?? node.item} x${node.qty}`
 }
 
-// Which icon goes with which sheet
-const ICON_TYPES: Record<string, string> = { items: 'inv', keyitems: 'key', ammo: 'ammo', weapons: 'weapon', armor: 'armor', interests: 'other' }
+// All items at the same spot on the map as this one. In the Water Tank, three items share one icon
+export function findSameSpot(node: MapNode, nodes: MapNode[]) {
+    return nodes.filter((other) => other.area === node.area && other.x === node.x && other.y === node.y)
+}
 
-// Telephones and storage boxes are in the interests sheet too, but have their own icons
-export function findIconType(node: MapNode) {
+// Which picture an item gets: the icon_id column of its sheet.
+// Telephones and storage boxes have no icon_id, so they go by name. Anything else without an icon_id gets the "?"
+export function findIcon(node: MapNode) {
     if (node.item === 'Telephone') return 'telephone'
-    if (node.item.startsWith('Storage Box')) return 'box'
-    return ICON_TYPES[node.sheet]
+    if (node.item.startsWith('Storage Box')) return 'storage'
+    return findItem(node)?.iconId ?? 'unknown'
 }
 
 // Can you enter this room during this trigger? "openIn" lists the triggers with a 1 in the area_unlocks sheet

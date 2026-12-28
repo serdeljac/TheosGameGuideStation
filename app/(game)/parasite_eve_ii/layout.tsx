@@ -15,7 +15,8 @@ const PAGES = [
 
 export default function ParasiteEveIILayout({ children }: { children: React.ReactNode }) {
     return (
-        <div className="mx-auto max-w-[1400px] px-4 py-8 sm:py-12">
+        // The guide uses nearly the whole width of the page: only 2.5% stays free on each side
+        <div className="px-4 py-8 sm:py-12 lg:px-[2.5%]">
             {/* Invisible: the colours for this guide */}
             <GuideColors />
 

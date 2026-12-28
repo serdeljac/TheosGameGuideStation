@@ -1,11 +1,16 @@
 import { useState, type KeyboardEvent, type PointerEvent } from 'react'
 import Image from 'next/image'
-import { AREAS, displayName, enemyName, findBattle, findIconType, isRoomOpen, type MapNode, type Mode, type Trigger, type Zone } from '../data'
+import { AREAS, displayName, enemyName, findBattle, findIcon, findSameSpot, isRoomOpen, type MapNode, type Mode, type Trigger, type Zone } from '../data'
 import { MAPS } from '../data/maps'
-import EnemyPopup from './EnemyPopup'
-import ItemPopup from './ItemPopup'
-import MapIcon from './MapIcon'
+import ItemIcon from './ItemIcon'
 import MapLabel from './MapLabel'
+
+// How wide the icons are on the map: 20px on phones (w-5), and on larger screens (sm and up) the size behind "sm:". The height follows
+const ICON_WIDTH = 'w-5 sm:w-[28px]'
+const BIG_ICON_WIDTH = 'w-5 sm:w-[37px]'
+
+// Telephones and storage boxes are bigger than the other icons
+const isBig = (node: MapNode) => ['telephone', 'storage'].includes(findIcon(node))
 
 // Makes a drawn shape work like a real button, also with the keyboard
 function buttonProps(label: string, onPress: () => void) {
@@ -20,6 +25,13 @@ function buttonProps(label: string, onPress: () => void) {
             onPress()
         },
     }
+}
+
+// The middle of an icon, on the 4096 x 3554 grid. x and y in nodes.json are the top left corner of the icon in the drawing:
+// telephones and storage boxes are 160 wide there, all others 122
+function findCenter(node: MapNode) {
+    const half = isBig(node) ? 80 : 61
+    return { x: (node.x ?? 0) + half, y: (node.y ?? 0) + half }
 }
 
 // Where the mouse is on the map, on the 4096 x 3554 grid
@@ -56,25 +68,24 @@ export default function ZoneMap({ zone, nodes, trigger, mode, selectedArea, sele
         const battle = findBattle(room, trigger, mode)
         return battle ? [{ room, battle }] : []
     })
-    // The box that is open: of an item or of a battle
-    const openNode = nodes.find((node) => node.id === selectedNode)
-    const openBattle = battles.find(({ battle }) => battle.id === selectedNode)
-    // The enemies for the label. The box shows them too, so a room with an open box gets only its id
-    const hoveredBattle = battles.find(({ room }) => room.id === hoveredRoom?.id)
-    const hoveredEnemies = hoveredBattle && hoveredBattle !== openBattle ? hoveredBattle.battle.enemies.map(enemyName) : []
+    // The name and the enemies for the label of the room under the mouse
+    const hoveredName = rooms.find((room) => room.id === hoveredRoom?.id)?.name
+    const hoveredEnemies = battles.find(({ room }) => room.id === hoveredRoom?.id)?.battle.enemies.map(enemyName) ?? []
 
-    // All items at the same spot as this one. In the Water Tank, three items share one icon
-    const sameSpot = (node: MapNode) => nodes.filter((other) => other.area === node.area && other.x === node.x && other.y === node.y)
+    // Is this icon in a room you can't enter during this trigger?
+    const isClosed = (node: MapNode) => !openRooms.some((room) => room.id === node.area)
     // One icon per spot: only the first item of each spot is drawn. An item without x isn't in the drawing yet
-    const icons = nodes.filter((node) => node.x !== undefined && openRooms.some((room) => room.id === node.area) && sameSpot(node)[0] === node)
-    // Is the box of this icon open?
-    const isSelected = (node: MapNode) => sameSpot(node).some((other) => other.id === selectedNode)
-    // The box shows the name too, so an icon with an open box gets no label
-    const labelNode = icons.find((node) => node.id === hoveredNode && !isSelected(node))
+    const icons = nodes
+        .filter((node) => node.x !== undefined && rooms.some((room) => room.id === node.area) && findSameSpot(node, nodes)[0] === node)
+        // The ones in closed rooms go first. What is drawn later lies on top, so they never cover an icon you can reach
+        .sort((a, b) => Number(isClosed(b)) - Number(isClosed(a)))
+    // Is this icon the one you picked, or another item at the same spot?
+    const isSelected = (node: MapNode) => findSameSpot(node, nodes).some((other) => other.id === selectedNode)
+    const labelNode = icons.find((node) => node.id === hoveredNode)
 
     return (
         <div className="relative">
-            <Image src={map} alt={`Map of ${zone.name}`} loading="eager" sizes="(min-width: 1024px) 60vw, 100vw" className="h-auto w-full" />
+            <Image src={map} alt={`Map of ${zone.name}`} loading="eager" sizes="(min-width: 1280px) 50vw, (min-width: 1024px) 60vw, 100vw" className="h-auto w-full" />
 
             {/* The clickable layer. It uses the same 4096 x 3554 grid as the picture, so the two always line up */}
             <svg viewBox="0 0 4096 3554" className="absolute inset-0 size-full">
@@ -95,14 +106,14 @@ export default function ZoneMap({ zone, nodes, trigger, mode, selectedArea, sele
                         label = `${room.name}, battle: ${battle.enemies.map(enemyName).join(', ')}`
                         color = isPicked ? 'fill-red-700/75' : 'fill-red-600/55 hover:fill-red-600/70'
                     }
-                    // Clicking a room with a battle opens its box, clicking it again closes it
-                    const boxToOpen = battle?.id === selectedNode ? undefined : battle?.id
+                    // Clicking a room with a battle shows its enemies, clicking it again hides them
+                    const battleToShow = battle?.id === selectedNode ? undefined : battle?.id
 
                     return (
                         <path
                             key={room.id}
                             d={room.shape}
-                            {...buttonProps(label, () => onSelect(room.id, boxToOpen))}
+                            {...buttonProps(label, () => onSelect(room.id, battleToShow))}
                             onPointerMove={(event) => setHoveredRoom({ id: room.id, ...findMouse(event) })}
                             onPointerLeave={() => setHoveredRoom(null)}
                             aria-pressed={isPicked}
@@ -110,28 +121,30 @@ export default function ZoneMap({ zone, nodes, trigger, mode, selectedArea, sele
                         />
                     )
                 })}
-
-                {/* Icons, only in rooms that are open. Clicking one opens its box, clicking it again closes it */}
-                {icons.map((node) => (
-                    <g
-                        key={node.id}
-                        transform={`translate(${node.x} ${node.y})`}
-                        {...buttonProps(sameSpot(node).map(displayName).join(', '), () => onSelect(node.area, isSelected(node) ? undefined : node.id))}
-                        onPointerEnter={() => setHoveredNode(node.id)}
-                        onPointerLeave={() => setHoveredNode(null)}
-                        className="cursor-pointer outline-none hover:brightness-125 focus-visible:brightness-150"
-                    >
-                        <MapIcon type={findIconType(node)} />
-                    </g>
-                ))}
             </svg>
 
-            {/* The labels: the name of an icon (each item on its own line), or the id of a room with its enemies */}
-            {labelNode && <MapLabel lines={sameSpot(labelNode).map(displayName)} x={(labelNode.x ?? 0) + 61} y={(labelNode.y ?? 0) - 20} />}
-            {hoveredRoom && <MapLabel lines={[hoveredRoom.id, ...hoveredEnemies]} x={hoveredRoom.x} y={hoveredRoom.y - 50} />}
+            {/* Icons, greyed out when the room is closed. Clicking one shows its details and makes it glow, clicking it again undoes that.
+                They lie on top of the svg and not inside it, because everything inside grows and shrinks with the map */}
+            {icons.map((node) => (
+                <div
+                    key={node.id}
+                    {...buttonProps(`${findSameSpot(node, nodes).map(displayName).join(', ')}${isClosed(node) ? ' (closed)' : ''}`, () => onSelect(node.area, isSelected(node) ? undefined : node.id))}
+                    onPointerEnter={() => setHoveredNode(node.id)}
+                    onPointerLeave={() => setHoveredNode(null)}
+                    // left and top as a percentage, so the middle of the icon is at the same spot at every screen size
+                    style={{ left: `${(findCenter(node).x / 4096) * 100}%`, top: `${(findCenter(node).y / 3554) * 100}%` }}
+                    // z-1: the icon under the mouse and the one you picked come in front of the others
+                    className={`absolute -translate-1/2 cursor-pointer outline-none hover:z-1 hover:brightness-125 focus-visible:z-1 focus-visible:brightness-150 ${isSelected(node) ? 'z-1' : ''}`}
+                >
+                    <ItemIcon node={node} className={`${isBig(node) ? BIG_ICON_WIDTH : ICON_WIDTH} ${isClosed(node) ? 'brightness-50 grayscale' : ''}`} />
+                    {/* The one you picked: a bright yellow border on top of the black border of the picture, that slowly lights up and dims */}
+                    {isSelected(node) && <span className="absolute inset-0 border-2 border-[#ffe600] motion-safe:animate-pulse sm:border-3" />}
+                </div>
+            ))}
 
-            {openNode && <ItemPopup node={openNode} sameSpot={sameSpot(openNode)} onSelect={onSelect} />}
-            {openBattle && <EnemyPopup {...openBattle} onClose={() => onSelect(openBattle.room.id)} />}
+            {/* The labels: the name of an icon (each item on its own line), or the name of a room with its enemies */}
+            {labelNode && <MapLabel lines={findSameSpot(labelNode, nodes).map(displayName)} {...findCenter(labelNode)} above={26} />}
+            {hoveredRoom && hoveredName && <MapLabel lines={[hoveredName, ...hoveredEnemies]} x={hoveredRoom.x} y={hoveredRoom.y - 50} />}
         </div>
     )
 }

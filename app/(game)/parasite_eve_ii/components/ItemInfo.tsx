@@ -1,7 +1,6 @@
-import type { CSSProperties } from 'react'
-import { displayName, fillNames, findIconType, findItem, type MapNode } from '../data'
-import MapBox from './MapBox'
-import { ItemIcon } from './MapIcon'
+import { AREAS, ZONES, displayName, fillNames, findItem, type MapNode } from '../data'
+import InfoBox from './InfoBox'
+import ItemIcon from './ItemIcon'
 
 // The type of an item, by its sheet. Weapons and points of interest have their own "type" column, which is used instead
 const TYPES: Record<string, string> = {
@@ -17,9 +16,11 @@ type Props = {
     onSelect: (areaId: string, nodeId?: string) => void
 }
 
-// The box with an item's details, next to its icon on the map
-export default function ItemPopup({ node, sameSpot, onSelect }: Props) {
+// The details of the item you picked
+export default function ItemInfo({ node, sameSpot, onSelect }: Props) {
     const item = findItem(node)
+    const area = AREAS.find((area) => area.id === node.area)
+    const zone = ZONES.find((zone) => zone.id === area?.zone)
 
     // Every item sheet has different columns, so the ones without a value are removed.
     // Stats are short: they go two to a row. Texts get a row of their own
@@ -41,6 +42,8 @@ export default function ItemPopup({ node, sameSpot, onSelect }: Props) {
     ].filter((stat) => stat.value !== undefined)
 
     const texts = [
+        { label: 'Map', value: zone?.name },
+        { label: 'Area', value: area?.name },
         // The notes belong to this spot on the map, not to the item, so they come from the node
         { label: 'Notes', value: node.notes },
         { label: 'Hidden name', value: item?.hiddenName },
@@ -59,24 +62,11 @@ export default function ItemPopup({ node, sameSpot, onSelect }: Props) {
         { label: 'Description', value: item?.description },
     ].filter((text) => text.value !== undefined)
 
-    // Where the icon is, as a percentage of the map, so the box follows it at every screen size
-    const { x = 0, y = 0 } = node
-    const position = {
-        '--x': `${((x + 61) / 4096) * 100}%`,
-        '--below': `${((y + 180) / 3554) * 100}%`,
-        '--above': `${100 - ((y - 20) / 3554) * 100}%`,
-    } as CSSProperties
-
-    // The box opens under the icon. In the lower half of the map it opens above it, except on phones
-    const isLow = y > 3554 / 2
-
     return (
-        <MapBox
+        <InfoBox
             title={displayName(node)}
-            icon={<ItemIcon type={findIconType(node)} />}
-            style={position}
-            // clamp() centres the box on the icon, but never lets it past the sides of the map
-            className={`top-(--below) left-[clamp(0.5rem,var(--x)-9rem,100%-18.5rem)] bg-background ring-accent ${isLow ? 'sm:top-auto sm:bottom-(--above)' : ''}`}
+            icon={<ItemIcon node={node} />}
+            className="bg-background/85 ring-accent"
             onClose={() => onSelect(node.area)}
         >
             {/* When items share one icon: a button for each, to switch between them */}
@@ -117,6 +107,6 @@ export default function ItemPopup({ node, sameSpot, onSelect }: Props) {
                     </div>
                 ))}
             </dl>
-        </MapBox>
+        </InfoBox>
     )
 }
