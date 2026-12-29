@@ -48,6 +48,8 @@ export default function Walkthrough() {
     const openRooms = AREAS.filter((area) => isRoomOpen(area, trigger))
     const items = nodes.filter((node) => openRooms.some((room) => room.id === node.area))
     const spawns = openRooms.flatMap((room) => findBattle(room, trigger, mode)?.enemies ?? [])
+    // The maps with at least one battle: their small pictures get a red border
+    const battleMaps = openRooms.filter((room) => findBattle(room, trigger, mode)).map((room) => room.zone)
     // One row per enemy, in the order of the spreadsheet. qty = how many there are in all battles of this trigger together
     const enemies = ENEMIES.map((enemy) => ({
         ...enemy,
@@ -155,7 +157,7 @@ export default function Walkthrough() {
                 {/* Middle column: the small maps and the map share one black border, with nothing in between. Phones: the small maps go below the map (flex-col-reverse).
                     scroll-mt: when the page scrolls here, it stops below the header of the site */}
                 <div id="map" className="flex scroll-mt-24 flex-col-reverse self-start border-4 border-black sm:scroll-mt-14 sm:flex-row">
-                    <MapNav maps={maps} mapIndex={mapIndex} onChange={goToMap} />
+                    <MapNav maps={maps} mapIndex={mapIndex} battleMaps={battleMaps} onChange={goToMap} />
                     <div className="relative min-w-0 flex-1">
                         {zone && (
                             <ZoneMap key={zone.id} zone={zone} nodes={mapNodes} trigger={trigger} mode={mode} selectedArea={selectedArea} selectedNode={selectedNode} onSelect={select} />

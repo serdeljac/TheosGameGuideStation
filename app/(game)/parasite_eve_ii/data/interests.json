@@ -7,8 +7,8 @@
   {"id":"int06","iconId":"unknown","type":"interest","name":"Dryfield Map","description":"Loads the Dryfield map in your GPS"},
   {"id":"int07","iconId":"unknown","type":"interest","name":"Water Tower Gate Switch","description":"You have 30sec to get past the gate. Watch out for enemies charging at you"},
   {"id":"int08","iconId":"unknown","type":"puzzle","name":"Loft Safe Puzzle"},
-  {"id":"int09","iconId":"unknown","type":"interest","name":"Light Switch #1","description":"Turns lights on in [D29]. Needed to acquire items in the room"},
-  {"id":"int10","iconId":"unknown","type":"interest","name":"Light Switch #2","description":"Turns lights on in [D31]. Needed to acquire items in the room"},
+  {"id":"int09","iconId":"unknown","type":"interest","name":"Light Switch #1","description":"Turns lights on in the Water Hole. Needed to acquire items in the room"},
+  {"id":"int10","iconId":"unknown","type":"interest","name":"Light Switch #2","description":"Turns lights on in the Cellar. Needed to acquire items in the room"},
   {"id":"int11","iconId":"unknown","type":"puzzle","name":"Gorge Bridge Puzzle"},
   {"id":"int12","iconId":"unknown","type":"puzzle","name":"Jumper Plug Puzzle"},
   {"id":"int13","iconId":"unknown","type":"interest","name":"Motorcycle Switch"},
@@ -39,5 +39,9 @@
   {"id":"int38","iconId":"unknown","type":"interest","name":"Storage Box (Douglas Truck)","description":"Max Slots: 20"},
   {"id":"int39","iconId":"unknown","type":"interest","name":"Storage Box (Sanitization Room)","description":"Max Slots: 20"},
   {"id":"int40","iconId":"unknown","type":"interest","name":"Storage Box (Laboratory)","description":"Max Slots: 20"},
-  {"id":"int41","iconId":"unknown","type":"interest","name":"Neo Ark Map","description":"Loads the Neo Ark map in your GPS"}
+  {"id":"int41","iconId":"unknown","type":"interest","name":"Neo Ark Map","description":"Loads the Neo Ark map in your GPS"},
+  {"id":"int42","iconId":"unknown","type":"interest","name":"Garbage Chute","description":"Use to escape when the sterilization room alarm triggers"},
+  {"id":"int43","iconId":"unknown","type":"interest","name":"Red Car","description":"Use the Car Keys to bring the car forward"},
+  {"id":"int44","iconId":"unknown","type":"interest","name":"Bulwark Door Switch","description":"Interact to open the door"},
+  {"id":"int45","iconId":"unknown","type":"interest","name":"Heliport Door Switch","description":"Interact to open the door"}
 ]
