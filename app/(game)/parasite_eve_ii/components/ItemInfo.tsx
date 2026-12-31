@@ -2,7 +2,6 @@ import { AREAS, ZONES, displayName, fillNames, findItem, type MapNode } from '..
 import InfoBox from './InfoBox'
 import ItemIcon from './ItemIcon'
 
-// The type of an item, by its sheet. Weapons and points of interest have their own "type" column, which is used instead
 const TYPES: Record<string, string> = {
     items: 'Inventory',
     keyitems: 'Key',
@@ -16,14 +15,11 @@ type Props = {
     onSelect: (areaId: string, nodeId?: string) => void
 }
 
-// The details of the item you picked
 export default function ItemInfo({ node, sameSpot, onSelect }: Props) {
     const item = findItem(node)
     const area = AREAS.find((area) => area.id === node.area)
     const zone = ZONES.find((zone) => zone.id === area?.zone)
 
-    // Every item sheet has different columns, so the ones without a value are removed.
-    // Stats are short: they go two to a row. Texts get a row of their own
     const stats = [
         { label: 'BP Cost', value: item?.bpCost?.toLocaleString('en-US') },
         { label: 'BP Reward', value: item?.bpReward?.toLocaleString('en-US') },
@@ -44,7 +40,6 @@ export default function ItemInfo({ node, sameSpot, onSelect }: Props) {
     const texts = [
         { label: 'Map', value: zone?.name },
         { label: 'Area', value: area?.name },
-        // The notes belong to this spot on the map, not to the item, so they come from the node
         { label: 'Notes', value: node.notes },
         { label: 'Hidden name', value: item?.hiddenName },
         { label: 'Type', value: item?.type ?? TYPES[node.sheet] },
@@ -69,7 +64,6 @@ export default function ItemInfo({ node, sameSpot, onSelect }: Props) {
             className="bg-background/85 ring-accent"
             onClose={() => onSelect(node.area)}
         >
-            {/* When items share one icon: a button for each, to switch between them */}
             {sameSpot.length > 1 && (
                 <div className="mt-3 flex flex-wrap gap-2">
                     {sameSpot.map((other) => (

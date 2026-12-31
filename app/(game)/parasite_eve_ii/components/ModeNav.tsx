@@ -1,9 +1,7 @@
 import { MODES, type Mode } from '../data'
 
-// The row of mode buttons under the guide's menu
 export default function ModeNav({ mode, onChange }: { mode: Mode; onChange: (mode: Mode) => void }) {
     return (
-        // Phones: two rows of two. From sm up: all four in one row
         <nav aria-label="Game mode" className="mx-auto -mt-4 mb-6 grid w-fit grid-cols-2 gap-1 rounded-xl bg-background/85 p-1 ring-1 ring-accent/60 sm:flex">
             {MODES.map((option) => (
                 <button

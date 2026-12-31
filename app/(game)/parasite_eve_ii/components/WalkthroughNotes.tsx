@@ -3,7 +3,6 @@ import NoteText from './NoteText'
 
 const HEADING = 'mt-6 mb-3 text-center text-xl'
 
-// The notes for one trigger: first the steps in order, then the tips, then the special text in red, then the achievements you can get
 export default function WalkthroughNotes({ trigger }: { trigger: Trigger }) {
     const notes = WALKTHROUGH.filter((row) => row.trigger === trigger.id)
     const tips = notes.filter((row) => row.type === 'general')
@@ -51,7 +50,6 @@ export default function WalkthroughNotes({ trigger }: { trigger: Trigger }) {
                     <ul className="space-y-2">
                         {achievements.map((row) => (
                             <li key={row.achievement} className="flex gap-3 rounded-lg bg-accent/15 p-3 ring-1 ring-accent/60">
-                                {/* Trophy */}
                                 <svg viewBox="0 0 24 24" aria-hidden="true" className="mt-0.5 size-6 shrink-0 fill-accent-2">
                                     <path fillRule="evenodd" d="M6 2h12v2h3v4a4 4 0 0 1-4 4 6 6 0 0 1-4 2.9V18h4v3H7v-3h4v-3.1A6 6 0 0 1 7 12a4 4 0 0 1-4-4V4h3zM5 6v2a2 2 0 0 0 1 1.7V6zm13 0v3.7A2 2 0 0 0 19 8V6z" />
                                 </svg>

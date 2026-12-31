@@ -7,9 +7,7 @@ type Props = {
     onClose: () => void
 }
 
-// The enemies in the room you picked
 export default function EnemyInfo({ room, battle, onClose }: Props) {
-    // Adds up one number for the whole battle: the number of each enemy times how many there are
     const addUp = (stat: 'bp' | 'exp' | 'mp') => battle.enemies.reduce((sum, spawn) => sum + (findEnemy(spawn)?.[stat] ?? 0) * spawn.qty, 0)
 
     const totals = [
@@ -20,13 +18,11 @@ export default function EnemyInfo({ room, battle, onClose }: Props) {
 
     return (
         <InfoBox
-            // Temporary: the spawn_id from the spreadsheet. To remove it, change this back to title={room.name}
-            title={`${room.name} (${battle.id})`}
+            title={`${room.name} (${room.id}, ${battle.id})`}
             isCentered
             className="bg-neutral-900 ring-red-700"
             onClose={onClose}
         >
-            {/* How to make the battle start, when there is something to know about it */}
             {battle.notes && <p className="mt-1 text-center text-xs text-soft">{fillNames(battle.notes)}</p>}
 
             <ul className="mt-4 space-y-4 font-semibold">
@@ -38,7 +34,6 @@ export default function EnemyInfo({ room, battle, onClose }: Props) {
                         <li key={spawn.name} className="flex items-center justify-between gap-1.5">
                             <div>
                                 {enemyName(spawn)}
-                                {/* What you get for one of them. The totals below count all of them */}
                                 <p className="flex flex-wrap gap-x-2 text-xs font-normal">
                                     <span>EXP {enemy.exp.toLocaleString('en-US')}</span>
                                     <span>BP {enemy.bp.toLocaleString('en-US')}</span>
@@ -52,7 +47,6 @@ export default function EnemyInfo({ room, battle, onClose }: Props) {
                 })}
             </ul>
 
-            {/* -mx-5: the red line runs from side to side, past the padding of the box */}
             <dl className="-mx-5 mt-4 grid grid-cols-3 border-t border-red-700 px-2 pt-3 text-center font-semibold">
                 {totals.map(({ label, value }) => (
                     <div key={label}>

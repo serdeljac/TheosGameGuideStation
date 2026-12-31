@@ -1,6 +1,12 @@
 import type { StaticImageData } from 'next/image'
 import armor from '../assets/icons/armor.jpg'
 import baton from '../assets/icons/baton.jpg'
+import earth1 from '../assets/icons/earth1.jpg'
+import earth2 from '../assets/icons/earth2.jpg'
+import earth3 from '../assets/icons/earth3.jpg'
+import fire1 from '../assets/icons/fire1.jpg'
+import fire2 from '../assets/icons/fire2.jpg'
+import fire3 from '../assets/icons/fire3.jpg'
 import grenade from '../assets/icons/grenade.jpg'
 import grenadeAmmo from '../assets/icons/grenade_ammo.jpg'
 import handgun from '../assets/icons/handgun.jpg'
@@ -20,11 +26,22 @@ import storage from '../assets/icons/storage.jpg'
 import telephone from '../assets/icons/telephone.jpg'
 import tool from '../assets/icons/tool.jpg'
 import unknown from '../assets/icons/unknown.jpg'
+import water1 from '../assets/icons/water1.jpg'
+import water2 from '../assets/icons/water2.jpg'
+import water3 from '../assets/icons/water3.jpg'
+import wind1 from '../assets/icons/wind1.jpg'
+import wind2 from '../assets/icons/wind2.jpg'
+import wind3 from '../assets/icons/wind3.jpg'
 
-// Which picture belongs to which icon_id from the spreadsheet. Add a line here for each new icon
 export const ICONS: Record<string, StaticImageData> = {
     armor,
     baton,
+    earth1,
+    earth2,
+    earth3,
+    fire1,
+    fire2,
+    fire3,
     grenade,
     grenade_ammo: grenadeAmmo,
     handgun,
@@ -44,4 +61,10 @@ export const ICONS: Record<string, StaticImageData> = {
     telephone,
     tool,
     unknown,
+    water1,
+    water2,
+    water3,
+    wind1,
+    wind2,
+    wind3,
 }

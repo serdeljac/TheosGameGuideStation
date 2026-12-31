@@ -9,9 +9,7 @@ const SOCIAL_LINKS = [
 
 export default function SiteHeader() {
     return (
-        // Outer bar: the background always fills the full width of the screen
         <header className="sticky top-0 z-10 bg-black px-4 py-2 text-white">
-            {/* Inner container: the content stops growing at 1400px and stays centred */}
             <div className="mx-auto flex max-w-[1400px] flex-col items-center gap-2 sm:flex-row sm:justify-between">
                 <Link href="/" className="text-lg font-bold sm:text-xl">
                     {`Theo's GameGuide Station`}
@@ -37,7 +35,6 @@ export default function SiteHeader() {
                 </nav>
             </div>
 
-            {/* Coloured line along the bottom edge of the header */}
             <div className="absolute inset-x-0 bottom-0 h-0.5 bg-linear-to-r from-accent to-accent-2" />
         </header>
     )

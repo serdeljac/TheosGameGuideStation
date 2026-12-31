@@ -3,18 +3,14 @@ import Link from 'next/link'
 import type { Game } from '@/lib/types'
 
 export default function GameCard({ game }: { game: Game }) {
-    // image: "pe2cover" in games.ts -> public/covers/pe2cover.webp
     const cover = `/covers/${game.image}.webp`
 
     return (
-        // Outer box: a neon gradient. Its 2px of padding (p-0.5) is what you see as the border
         <Link
             href={`/${game.slug}`}
             className="group rounded-2xl bg-linear-to-br from-neon-purple to-neon-blue p-0.5 transition hover:-translate-y-1 hover:shadow-[0_0_32px] hover:shadow-neon-purple/70"
         >
-            {/* Inner box: the dark card itself */}
             <div className="flex h-full flex-col overflow-hidden rounded-[14px] bg-background text-foreground">
-                {/* Top half: blurred cover behind, sharp cover in front, title at the bottom */}
                 <div className="relative h-80 overflow-hidden">
                     <Image src={cover} alt="" fill sizes="100px" className="scale-125 object-cover opacity-50 blur-2xl" />
 
@@ -33,7 +29,6 @@ export default function GameCard({ game }: { game: Game }) {
                     </div>
                 </div>
 
-                {/* Bottom half: date, genre line, description, button */}
                 <div className="flex flex-1 flex-col gap-3 p-6">
                     <span className="self-start rounded-md border border-neon-blue bg-neon-blue/20 px-2 py-1 text-xs font-bold uppercase">
                         Updated {game.updated}

@@ -5,9 +5,7 @@ import { usePathname } from 'next/navigation'
 
 type GuideLink = { label: string; href: string }
 
-// The menu at the top of a guide. Each game's layout.tsx sends in its own list of links
 export default function GuideNav({ links }: { links: GuideLink[] }) {
-    // The address of the page you're on, like "/parasite_eve_ii/walkthrough"
     const pathname = usePathname()
 
     return (

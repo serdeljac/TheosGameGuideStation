@@ -3,14 +3,12 @@ import type { ReactNode } from 'react'
 type Props = {
     title: string
     icon?: ReactNode
-    // Puts the title in the middle instead of on the left
     isCentered?: boolean
     className: string
     onClose: () => void
     children: ReactNode
 }
 
-// The frame around the details in the right column: a title, a close button and whatever is put inside. Items and enemies both use it
 export default function InfoBox({ title, icon, isCentered, className, onClose, children }: Props) {
     return (
         <div className={`h-full rounded-xl p-5 ring-2 ${className}`}>

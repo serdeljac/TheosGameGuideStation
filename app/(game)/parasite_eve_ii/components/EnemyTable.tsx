@@ -2,10 +2,8 @@ import { fillNames, type Enemy } from '../data'
 
 const NUMBER = 'px-2 text-right whitespace-nowrap'
 
-// An enemy with how many of them there are
 type Row = Enemy & { qty: number }
 
-// For one of them, and between brackets for all of them together: 12 (240)
 function OneAndAll({ value, qty }: { value: number; qty: number }) {
     return (
         <td className={NUMBER}>
@@ -14,15 +12,11 @@ function OneAndAll({ value, qty }: { value: number; qty: number }) {
     )
 }
 
-// The enemies in the list it gets, one row for each, with a row for the totals at the bottom
 export default function EnemyTable({ enemies }: { enemies: Row[] }) {
-    // Adds up one number for all enemies: the number of each enemy times how many there are
     const addUp = (stat: 'exp' | 'bp' | 'mp') => enemies.reduce((sum, enemy) => sum + enemy[stat] * enemy.qty, 0).toLocaleString('en-US')
 
     return (
-        // max-sm: on phones the table is wider than the screen, so you can swipe it sideways
         <table className="w-full text-left max-sm:min-w-2xl">
-            {/* The column names stay in view while you scroll, right below the header of the site */}
             <thead className="sticky top-11 z-1 bg-background text-sm text-soft">
                 <tr>
                     <th className="py-3 pl-4">Enemy</th>
@@ -60,7 +54,6 @@ export default function EnemyTable({ enemies }: { enemies: Row[] }) {
                 <tr>
                     <td className="py-3 pl-4">Total</td>
                     <td className={NUMBER}>{enemies.reduce((sum, enemy) => sum + enemy.qty, 0)}</td>
-                    {/* Type and HP have no total */}
                     <td colSpan={2} />
                     <td className={NUMBER}>{addUp('exp')}</td>
                     <td className={NUMBER}>{addUp('bp')}</td>

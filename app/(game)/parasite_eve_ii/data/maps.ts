@@ -16,7 +16,6 @@ import zone14 from '../assets/maps/zone14_background.jpg'
 import zone15 from '../assets/maps/zone15_background.jpg'
 import zone16 from '../assets/maps/zone16_background.jpg'
 
-// Which picture belongs to which zone. Add a line here for each new map
 export const MAPS: Record<string, StaticImageData> = {
     zone01: zone1,
     zone02: zone2,

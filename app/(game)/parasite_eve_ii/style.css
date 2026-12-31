@@ -1,0 +1,58 @@
+.tableCell-number {
+    margin: 5px;
+    text-align: center;
+    border: 2px solid #fff;
+    border-radius: 5px;
+    width: 40px;
+}
+
+.mpatp {
+    width: 40px;
+    background: #013d01;
+}
+
+.unlock {
+    width: 80px;
+    background: #6d048575;
+}
+
+.power {
+    width: 80px;
+    background: #be030375;
+}
+
+.tableRow-fire {
+    background: rgb(37, 3, 3);
+}
+
+.tableRow-water {
+    background: rgb(3, 14, 41);
+}
+
+.tableRow-wind {
+    background: rgb(3, 41, 16);
+}
+
+.tableRow-earth {
+    background: rgb(41, 23, 3);
+}
+
+.peAbility tr {
+    transition: background 0.2s;
+}
+
+.peAbility:hover .tableRow-fire {
+    background: rgb(80, 10, 10);
+}
+
+.peAbility:hover .tableRow-water {
+    background: rgb(10, 34, 88);
+}
+
+.peAbility:hover .tableRow-wind {
+    background: rgb(5, 60, 25);
+}
+
+.peAbility:hover .tableRow-earth {
+    background: rgb(66, 38, 6);
+}
