@@ -13,6 +13,7 @@ import enemies from './enemies.json'
 import spawns from './spawns.json'
 import peAbilities from './pe_abilities.json'
 import ranks from './ranks.json'
+import puzzles from './puzzles.json'
 
 export type Mode = { id: string; name: string }
 export type Zone = { id: string; name: string; order: number }
@@ -90,6 +91,8 @@ export type PeLevel = {
 export type PeAbility = { id: string; iconId: string; type: string; name: string; notes?: string; levels: PeLevel[] }
 export type Rank = { rank: string; expFrom: number; expTo?: number; items: string[] }
 export type TipGroup = { title: string; notes: string[] }
+export type Puzzle = { location: string; solution: string; reward: string; image?: string }
+export type PuzzleGroup = { id: number; puzzles: Puzzle[] }
 
 export const MODES: Mode[] = [
     { id: 'normal', name: 'Normal/Replay Mode' },
@@ -113,6 +116,7 @@ export const BATTLES: Battle[] = spawns
 export const PE_ABILITIES: PeAbility[] = peAbilities
 export const RANKS: Rank[] = ranks.ranks
 export const RANK_TIPS: TipGroup[] = ranks.tips
+export const PUZZLE_GROUPS: PuzzleGroup[] = puzzles
 
 const SHEETS: Record<string, Item[]> = { items, keyitems, ammo, weapons, armor, interests, enemies, pe_abilities: peAbilities }
 

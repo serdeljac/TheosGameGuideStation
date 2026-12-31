@@ -1,0 +1,39 @@
+[
+  {"id":1,"puzzles":[
+    {"location":"Akropolis Tower - Security Room Puzzle","solution":"Blue key in Slot A","reward":"Progress","image":"securityroomsolution"},
+    {"location":"Akropolis Tower - Security Room Puzzle","solution":"Red key in Slot B","reward":"Shuts down Fountain for a [weapons|gl01]"}
+  ]},
+  {"id":2,"puzzles":[
+    {"location":"Akropolis Tower - Bridge Code","solution":"561","reward":"Progress","image":"bridgecodesolution"}
+  ]},
+  {"id":3,"puzzles":[
+    {"location":"Dryfield - Loft Safe Code","solution":"4487","reward":"Get [items|it21]"}
+  ]},
+  {"id":4,"puzzles":[
+    {"location":"Dryfield - Motel Lobby Code","solution":"#3033, then TOTAL","reward":"Get [keyitems|keyit21]","image":"lobbycodesolution"}
+  ]},
+  {"id":5,"puzzles":[
+    {"location":"Mines - Refuge Jumper Plug Puzzle","solution":"Refer to image","reward":"Progress","image":"jumperplug1solution"},
+    {"location":"Mines - Refuge Jumper Plug Puzzle","solution":"Refer to image","reward":"Progress","image":"jumperplug2solution"}
+  ]},
+  {"id":6,"puzzles":[
+    {"location":"Shelter - 3B Reservoir Flood Gate Code","solution":"18","reward":"Progress"},
+    {"location":"Shelter - 3B Full Moon Gate Code","solution":"15","reward":"Access to Dryfield"}
+  ]},
+  {"id":7,"puzzles":[
+    {"location":"Shelter - Laboratory","solution":"A3EILM2S2Y","reward":"Progress"}
+  ]},
+  {"id":8,"puzzles":[
+    {"location":"Shrine Puzzle - Blue","solution":"Refer to image","reward":"Get [items|it05] in the sarcophagus behind you","image":"shrinebluesolution"},
+    {"location":"Shrine Puzzle - Yellow","solution":"Refer to image","reward":"Drops enemies from above","image":"shrineyellowsolution"},
+    {"location":"Shrine Puzzle - Red","solution":"Refer to image","reward":"Progress","image":"shrineredsolution"}
+  ]},
+  {"id":9,"puzzles":[
+    {"location":"Pyramid Puzzle - Secret Island","solution":"Blue x6, White x2, Red x3, Yellow x5","reward":"Fight secret boss [enemies|boss12] for reward [items|it23]"},
+    {"location":"Pyramid Puzzle - Second Generator Room","solution":"Red, Yellow, Blue, White, Blue, White, Red, Yellow, White, Blue, Yellow, Red","reward":"Passage to 2nd generator room."}
+  ]},
+  {"id":10,"puzzles":[
+    {"location":"Shelter - Garage Code","solution":"Red, Green and Yellow","reward":"[items|it17] in the box.","image":"garagecode1solution"},
+    {"location":"Shelter - Garage Code","solution":"Blue and Yellow","reward":"Progress","image":"garagecode2solution"}
+  ]}
+]
