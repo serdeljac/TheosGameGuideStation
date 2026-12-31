@@ -12,6 +12,7 @@ import interests from './interests.json'
 import enemies from './enemies.json'
 import spawns from './spawns.json'
 import peAbilities from './pe_abilities.json'
+import ranks from './ranks.json'
 
 export type Mode = { id: string; name: string }
 export type Zone = { id: string; name: string; order: number }
@@ -87,6 +88,8 @@ export type PeLevel = {
     mpIncrease: number
 }
 export type PeAbility = { id: string; iconId: string; type: string; name: string; notes?: string; levels: PeLevel[] }
+export type Rank = { rank: string; expFrom: number; expTo?: number; items: string[] }
+export type TipGroup = { title: string; notes: string[] }
 
 export const MODES: Mode[] = [
     { id: 'normal', name: 'Normal/Replay Mode' },
@@ -108,11 +111,17 @@ export const KEYITEMS: Item[] = keyitems
 export const ENEMIES: Enemy[] = enemies
 export const BATTLES: Battle[] = spawns
 export const PE_ABILITIES: PeAbility[] = peAbilities
+export const RANKS: Rank[] = ranks.ranks
+export const RANK_TIPS: TipGroup[] = ranks.tips
 
 const SHEETS: Record<string, Item[]> = { items, keyitems, ammo, weapons, armor, interests, enemies, pe_abilities: peAbilities }
 
 export function findItem(node: MapNode) {
     return SHEETS[node.sheet].find((item) => item.name === node.item)
+}
+
+export function findItemById(id: string) {
+    return [...WEAPONS, ...AMMO, ...ARMOR, ...ITEMS, ...KEYITEMS].find((item) => item.id === id)
 }
 
 const PLURALS: Record<string, string> = { Grenade: 'Grenades', 'R. Slug': 'R. Slugs' }

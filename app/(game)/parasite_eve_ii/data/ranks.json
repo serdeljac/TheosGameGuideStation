@@ -1,0 +1,22 @@
+{
+  "ranks": [
+    {"rank":"S","expFrom":400001,"items":["sg03","it13","it15"]},
+    {"rank":"A","expFrom":200001,"expTo":400000,"items":["rg01","it19","it05"]},
+    {"rank":"B","expFrom":75001,"expTo":200000,"items":["gl02","am09","it03"]},
+    {"rank":"C","expFrom":72001,"expTo":75000,"items":["rf01","am12","it06"]},
+    {"rank":"D","expFrom":69001,"expTo":72000,"items":["rv01","am11","it23"]},
+    {"rank":"E","expFrom":66001,"expTo":69000,"items":["sg04","am07","am06"]},
+    {"rank":"F","expFrom":62001,"expTo":66000,"items":["arm02","am03","it22"]},
+    {"rank":"G","expFrom":57001,"expTo":62000,"items":["at08","it18","it21"]},
+    {"rank":"H","expFrom":51001,"expTo":57000,"items":["at07","it14","arm12"]},
+    {"rank":"I","expFrom":44001,"expTo":51000,"items":["at06","it17","it04"]},
+    {"rank":"J","expFrom":16001,"expTo":44000,"items":["at05","it12","am02"]},
+    {"rank":"K","expFrom":14501,"expTo":16000,"items":["at04","at03","it10"]},
+    {"rank":"L","expFrom":0,"expTo":14500,"items":["arm07","it20","it02"]}
+  ],
+  "tips": [
+    {"title":"Notes regarding EXP","notes":["The EXP is calculated based on REMAINING EXP. Any spent EXP will not be transferred to the next game","You can purchase PE Abilities in REPLAY MODE to save EXP"]},
+    {"title":"Notes regarding BP","notes":["The total is gathered by kept items and remaining BP (refer to tables below)","Bonus BP at the start is NOT added to the game's final total. Use them at the beginning"]},
+    {"title":"Notes regarding RANK","notes":["The same rank cannot be gotten twice. If repeated, you'll move UP ONE RANK","Unlock all 13 ranks to get a flat bonus of 300,000BP at the game start","You cannot purchase the items outside of REPLAY MODE. You can only unlock ranks"]}
+  ]
+}

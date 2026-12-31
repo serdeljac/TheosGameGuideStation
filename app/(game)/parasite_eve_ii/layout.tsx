@@ -6,7 +6,7 @@ import background from './assets/pe2background.jpg'
 const PAGES = [
     { label: 'Info', href: '/parasite_eve_ii' },
     { label: 'Walkthrough', href: '/parasite_eve_ii/walkthrough' },
-    { label: 'Ranks/Modes', href: '/parasite_eve_ii/ranks_modes' },
+    { label: 'Ranks/Rewards', href: '/parasite_eve_ii/ranks_rewards' },
     { label: 'Side Quests', href: '/parasite_eve_ii/side_quests' },
     { label: 'Inventory', href: '/parasite_eve_ii/inventory' },
     { label: 'PE Abilities', href: '/parasite_eve_ii/pe_abilities' },
